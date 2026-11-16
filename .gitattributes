@@ -1,0 +1,68 @@
+# ==============================================================================
+# Git Attributes — Trinity Aviation Academy Platform
+# Enforce LF line endings across all platforms (Windows, Linux, macOS, Docker)
+# ==============================================================================
+
+# Default rule: Auto-detect text files and normalize to LF
+* text=auto eol=lf
+
+# ------------------------------------------------------------------------------
+# Source Code & Documentation (Strict LF)
+# ------------------------------------------------------------------------------
+*.py text eol=lf
+*.js text eol=lf
+*.jsx text eol=lf
+*.ts text eol=lf
+*.tsx text eol=lf
+*.json text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.scss text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.toml text eol=lf
+*.cfg text eol=lf
+*.ini text eol=lf
+*.txt text eol=lf
+*.conf text eol=lf
+*.sql text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+
+# ------------------------------------------------------------------------------
+# Shell Scripts & Makefiles (Must be LF for Linux / Docker containers)
+# ------------------------------------------------------------------------------
+*.sh text eol=lf
+Makefile text eol=lf
+
+# ------------------------------------------------------------------------------
+# Windows Batch / Cmd Scripts
+# ------------------------------------------------------------------------------
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# ------------------------------------------------------------------------------
+# Binary Assets & Documents (Never modify line endings)
+# ------------------------------------------------------------------------------
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.pdf binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.eot binary
+*.otf binary
+*.docx binary
+*.xlsx binary
+*.pptx binary
+*.zip binary
+*.tar.gz binary
+*.sqlite3 binary
+*.db binary
+*.pyc binary
+*.pyd binary

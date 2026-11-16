@@ -1,6 +1,7 @@
 # ==============================================================================
 # Unified .gitignore — Trinity Aviation Academy Platform
-# Comprehensive rules for Root, Frontend (React/Vite), and Backend (Django 5/DRF)
+# Comprehensive rules for Root, Frontend (React/Vite), Backend (Django 5/DRF),
+# and Teamwork Multi-Agent Metadata (.agents/)
 # ==============================================================================
 
 # ------------------------------------------------------------------------------
@@ -11,6 +12,10 @@
 .env.*
 !.env.example
 !*.env.example
+!.env.template
+!*.env.template
+!.env.sample
+!*.env.sample
 
 backend/.env
 backend/config/env/.env
@@ -22,30 +27,51 @@ frontend/.env
 frontend/.env.*
 !frontend/.env.example
 
+infisical-secrets/
+secrets/
+*.secret
 *.pem
 *.key
 *.crt
 *.cert
 *.pfx
 *.p12
-*.secret
-secrets/
+*.keystore
+*.jks
+id_rsa*
+id_ed25519*
 credentials.json
 client_secret*.json
 google-credentials*.json
+.netrc
 
 # ------------------------------------------------------------------------------
 # 2. Databases, Local Storage & Persistent Volumes
 # ------------------------------------------------------------------------------
 *.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
 *.sqlite3-journal
 db.sqlite3
 backend/db.sqlite3
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
 *.db
+*.db-wal
+*.db-shm
+*.db-journal
+dump.rdb
+*.rdb
 /data/
 backend/data/
+postgres_data/
+pgdata/
 certbot/
 data/certbot/
+*.sql
+*.sql.gz
 
 # ------------------------------------------------------------------------------
 # 3. Logs & Diagnostics
@@ -56,6 +82,8 @@ debug.log
 debug.log.*
 backend/debug.log
 backend/debug.log.*
+logs/
+backend/logs/
 pip-log.txt
 pip-delete-this-directory.txt
 
@@ -64,9 +92,11 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-# Celery
-celerybeat-schedule
+# Celery & Process Locks
+celerybeat-schedule*
 celerybeat.pid
+*.pid
+*.pid.lock
 
 # ------------------------------------------------------------------------------
 # 4. Python Bytecode, Caches & Packaging
@@ -75,7 +105,9 @@ __pycache__/
 *.py[cod]
 *$py.class
 *.so
+*.pyd
 .Python
+*.mo
 
 build/
 develop-eggs/
@@ -89,23 +121,31 @@ parts/
 sdist/
 var/
 wheels/
+*.whl
 pip-wheel-metadata/
 share/python-wheels/
 *.egg-info/
 .installed.cfg
 *.egg
 MANIFEST
+*.manifest
+*.spec
 
 # ------------------------------------------------------------------------------
 # 5. Virtual Environments
 # ------------------------------------------------------------------------------
 .venv/
+.venv*/
 backend/.venv/
 venv/
+venv*/
 env/
+env*/
 ENV/
 env.bak/
 venv.bak/
+virtualenv/
+.virtualenv/
 
 # ------------------------------------------------------------------------------
 # 6. Testing, Quality & Coverage
@@ -113,16 +153,24 @@ venv.bak/
 .coverage
 .coverage.*
 htmlcov/
+coverage/
+frontend/coverage/
 .pytest_cache/
 .ruff_cache/
 .mypy_cache/
+.cache/
+backend/.cache/
 .hypothesis/
+.tox/
+.nox/
 nosetests.xml
 coverage.xml
 *.cover
 *.py,cover
 .dmypy.json
 dmypy.json
+.eslintcache
+.stylelintcache
 local_settings.py
 
 # ------------------------------------------------------------------------------
@@ -130,6 +178,10 @@ local_settings.py
 # ------------------------------------------------------------------------------
 media/
 backend/media/
+mediafiles/
+backend/mediafiles/
+static/
+backend/static/
 staticfiles/
 backend/staticfiles/
 
@@ -140,9 +192,13 @@ node_modules/
 frontend/node_modules/
 frontend/dist/
 frontend/dist-ssr/
+frontend/build/
 .vite/
 frontend/.vite/
 *.local
+.npm/
+.pnpm-store/
+.turbo/
 
 # ------------------------------------------------------------------------------
 # 9. Reference Assets & Examples
@@ -159,7 +215,11 @@ example/
 .cursor/
 backend/.cursor/
 .DS_Store
+.DS_Store?
+._*
 Thumbs.db
+ehthumbs.db
+Thumbs.db:encryptable
 desktop.ini
 *.suo
 *.ntvs*
@@ -167,6 +227,7 @@ desktop.ini
 *.sln
 *.sw?
 *.bak
+*~
 
 # Temporary / Scratch Office files
 test.docx
@@ -175,3 +236,9 @@ test.docx
 ~$*.pptx
 *.tmp
 *.temp
+
+# ------------------------------------------------------------------------------
+# 11. Multi-Agent AI & Orchestration Metadata (.agents/)
+# ------------------------------------------------------------------------------
+.agents/
+**/.agents/
